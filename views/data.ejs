@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>To-Do List</title>
+  <style>
+  body {
+    font-family: "Poppins", Arial, sans-serif;
+    background: linear-gradient(135deg, #7bc6ff, #c58cff);
+    padding: 40px;
+    margin: 0;
+  }
+
+  h1 {
+    text-align: center;
+    color: #fff;
+    font-size: 36px;
+    margin-bottom: 30px;
+  }
+
+  /* Form Container */
+  form {
+    background: #ffffffd9;
+    padding: 25px 30px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    border-radius: 16px;
+    width: 450px;          /* FIX 1: fixed width for alignment */
+    margin: 0 auto 30px;   /* FIX 2: auto-center */
+    backdrop-filter: blur(6px);
+  }
+
+  /* INPUT FIELDS */
+  input, select {
+    width: 100%;           /* FIX 3: all inputs same width */
+    padding: 12px 14px;
+    margin: 12px 0;
+    font-size: 16px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    outline: none;
+    box-sizing: border-box;  /* FIX 4: prevents extra width issues */
+    background: #f7f7ff;
+    transition: 0.3s ease;
+  }
+
+  input:focus, select:focus {
+    border-color: #7b4bff;
+    box-shadow: 0 0 6px rgba(123, 75, 255, 0.4);
+  }
+
+  /* BUTTON FIX */
+  button {
+    width: 100%;          /* FIX 5: same width button */
+    padding: 14px;
+    margin-top: 10px;
+    background: #7b4bff;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: 600;
+    transition: 0.3s ease;
+  }
+
+  button:hover {
+    background: #6936e9;
+  }
+
+  /* TABLE DESIGN */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: #fff;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  th {
+    background: #6b3de4;
+    color: white;
+    padding: 14px;
+    font-size: 17px;
+    letter-spacing: 1px;
+  }
+
+  td {
+    padding: 14px;
+    border-bottom: 1px solid #eee;
+    background: #fff;
+  }
+
+  tr:nth-child(even) td {
+    background: #f6f1ff;
+  }
+
+  tr:hover td {
+    background: #efe6ff;
+    transition: 0.3s ease;
+  }
+
+  /* Action Buttons */
+  a {
+    text-decoration: none;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    margin: 0 4px;
+    font-size: 14px;
+    display: inline-block;
+    transition: 0.3s ease;
+  }
+
+  a:hover {
+    transform: scale(1.1);
+  }
+
+  a.edit {
+    background: #00b894;
+  }
+
+  a.edit:hover {
+    background: #009d7e;
+  }
+
+  a.delete {
+    background: #e74c3c;
+  }
+
+  a.delete:hover {
+    background: #cf3f30;
+  }
+</style>
+
+</head>
+<body>
+  <h1>📝 To-Do List</h1>
+
+  <!-- Add new task form -->
+  <form action="/insertData" method="POST">
+    <input type="number" name="id" placeholder="Task ID" required />
+    <input type="text" name="task" placeholder="Task Description" required />
+    <select name="status" required>
+      <option value="Pending">Pending</option>
+      <option value="Done">Done</option>
+    </select>
+    <button type="submit">Add Task</button>
+  </form>
+
+  <!-- Display all tasks -->
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>Task</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+
+    <% if (todos.length > 0) { %>
+      <% todos.forEach((todo) => { %>
+        <tr>
+          <td><%= todo.id %></td>
+          <td><%= todo.task %></td>
+          <td><%= todo.status %></td>
+          <td>
+           <a href="/updateData?id=<%= todo.id %>" class="edit">Edit</a>
+            <a href="/deleteData?id=<%= todo.id %>" class="delete">Delete</a>
+          </td>
+        </tr>
+      <% }) %>
+    <% } else { %>
+      <tr>
+        <td colspan="4">No tasks found.</td>
+      </tr>
+    <% } %>
+  </table>
+</body>
+</html>
